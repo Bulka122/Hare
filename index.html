@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Рынок труда и молодежь | Исследование и аналитика</title>
+    <!-- Google Fonts + Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F9FBFF;
+            color: #1A2C3E;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #EFF2F9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #B9C8E9;
+            border-radius: 12px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8EA7CF;
+        }
+
+        /* Glassmorphism base */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 10, 30, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px rgba(0, 10, 30, 0.1);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.2s;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #1E3A6F, #3C6E9E);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2C3E5C;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #2563EB;
+        }
+
+        .burger {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #1E2F47;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(105deg, #1E3A6F 0%, #2B5F8A 100%);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 5px 12px rgba(30,58,111,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 20px rgba(30,58,111,0.25);
+            background: linear-gradient(105deg, #14305c, #22547a);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #2C5F8A;
+            padding: 0.7rem 1.7rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1E3A6F;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(44, 95, 138, 0.08);
+            border-color: #1E3A6F;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            background: radial-gradient(circle at 10% 20%, rgba(230, 242, 255, 0.6), rgba(255,255,245,0.2));
+        }
+
+        .hero-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(to right, #1C2F48, #275E8F);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin: 1.5rem 0 2rem;
+            color: #365475;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-badge {
+            background: rgba(255,255,240,0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+        }
+
+        /* sections general */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 1rem;
+            background: linear-gradient(120deg, #1A2F48, #29668F);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title i {
+            margin-right: 12px;
+            background: linear-gradient(120deg, #1A2F48, #29668F);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2.2rem;
+            vertical-align: middle;
+        }
+
+        .section-sub {
+            font-size: 1.1rem;
+            color: #5A6E87;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* progress bar stat */
+        .stat-item {
+            margin: 1rem 0;
+        }
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .progress-bar-bg {
+            background: #E5EDF5;
+            border-radius: 20px;
+            height: 12px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #336B8F, #5790b9);
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            transition: width 1s ease-out;
+        }
+
+        /* chart cards */
+        .chart-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.03);
+            border: 1px solid #EDF2F9;
+        }
+
+        .inline-icon {
+            color: #2C6289;
+            margin-right: 0.5rem;
+        }
+
+        footer {
+            background: #0F1F2E;
+            color: #CFDFEE;
+            text-align: center;
+            padding: 2.5rem;
+            border-top-left-radius: 2rem;
+            border-top-right-radius: 2rem;
+        }
+
+        /* fade animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 992px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2rem; }
+            .section-title i { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.97);
+                backdrop-filter: blur(20px);
+                width: 70%;
+                height: calc(100vh - 70px);
+                padding: 2rem;
+                gap: 1.8rem;
+                transition: 0.3s;
+                border-left: 1px solid rgba(0,0,0,0.05);
+                box-shadow: -5px 0 20px rgba(0,0,0,0.05);
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .burger {
+                display: block;
+            }
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        .recommend-block {
+            border-left: 5px solid;
+            padding: 1.2rem 1.8rem;
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">⚡ ТРУД МОЛОДЕЖИ</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">О проекте</a></li>
+            <li><a href="#problems">Проблемы</a></li>
+            <li><a href="#research">Исследование</a></li>
+            <li><a href="#analytics">Аналитика</a></li>
+            <li><a href="#recommend">Рекомендации</a></li>
+            <li><a href="#conclusion">Выводы</a></li>
+        </ul>
+        <div class="burger" id="burgerBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Рынок труда <br>и молодежь</h1>
+            <p>Системные барьеры, «ловушка опыта» и стратегии интеграции. Результаты авторского социологического исследования среди студентов и выпускников (N=37).</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="document.getElementById('research').scrollIntoView({behavior:'smooth'})">Смотреть исследование</button>
+                <button class="btn-outline" onclick="document.getElementById('recommend').scrollIntoView({behavior:'smooth'})">Рекомендации</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-badge"><i class="fas fa-chart-line"></i> 81,1% оценивают сложность ≥5/10</div>
+                <div class="stat-badge"><i class="fas fa-briefcase"></i> 64,9% нет опыта</div>
+            </div>
+        </div>
+        <div class="glass-card" style="padding: 2rem; text-align: center;">
+            <i class="fas fa-chart-simple" style="font-size: 3rem; color: #2C6289;"></i>
+            <h3 style="margin-top: 1rem;">Ключевой вывод</h3>
+            <p>Трудности с трудоустройством молодежи обусловлены <strong>системными диспропорциями</strong>, а не только индивидуальными факторами.</p>
+            <hr style="margin: 1rem 0; opacity: 0.3;">
+            <p><i class="fas fa-check-circle" style="color: #2C6289;"></i> Гипотеза подтверждена эмпирически</p>
+        </div>
+    </div>
+</section>
+
+<!-- О проекте -->
+<section id="about">
+    <div class="section-title"><i class="fas fa-clipboard-list"></i> О проекте</div>
+    <div class="section-sub">Актуальность, цель, объект и предмет исследования на основе данных проекта Зайцева А.В.</div>
+    <div class="grid-2col">
+        <div class="glass-card fade-up" style="padding: 1.8rem;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: #326f96;"></i>
+            <h3 style="margin: 1rem 0 0.5rem;">Актуальность</h3>
+            <p>Вхождение молодежи 15–25 лет на рынок труда — сложнейшая проблема. «Ловушка опыта», несоответствие компетенций, высокий уровень безработицы и гиг-экономика создают системные вызовы для профессионального становления.</p>
+        </div>
+        <div class="glass-card fade-up" style="padding: 1.8rem;">
+            <i class="fas fa-bullseye" style="font-size: 2rem; color: #326f96;"></i>
+            <h3 style="margin: 1rem 0 0.5rem;">Цель исследования</h3>
+            <p>Анализ ключевых проблем и факторов, влияющих на положение молодежи на рынке труда, разработка практических рекомендаций по улучшению механизмов профессиональной интеграции.</p>
+        </div>
+        <div class="glass-card fade-up" style="padding: 1.8rem;">
+            <i class="fas fa-users" style="font-size: 2rem; color: #326f96;"></i>
+            <h3 style="margin: 1rem 0 0.5rem;">Объект</h3>
+            <p>Процесс интеграции молодежи (15-25 лет) в рынок труда на этапе профессионального самоопределения, поиска первой работы и начала карьеры.</p>
+        </div>
+        <div class="glass-card fade-up" style="padding: 1.8rem;">
+            <i class="fas fa-search" style="font-size: 2rem; color: #326f96;"></i>
+            <h3 style="margin: 1rem 0 0.5rem;">Предмет</h3>
+            <p>Факторы, условия и проблемы, влияющие на конкурентоспособность, трудоустройство и адаптацию молодежи на современном рынке труда, а также их психологические последствия.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Проблемы молодежи -->
+<section id="problems">
+    <div class="section-title"><i class="fas fa-exclamation-triangle"></i> Ключевые барьеры</div>
+    <div class="section-sub">Структурные и социально-психологические препятствия, выявленные в ходе теоретического анализа и анкетирования.</div>
+    <div class="grid-3col">
+        <div class="chart-card fade-up"><i class="fas fa-hourglass-half inline-icon"></i> <strong>«Ловушка опыта»</strong><br>64,9% респондентов указали отсутствие требуемого опыта работы, а 62,2% — конкуренцию с опытными кандидатами.</div>
+        <div class="chart-card fade-up"><i class="fas fa-plug inline-icon"></i> <strong>Информационный дефицит</strong><br>45,9% отметили недостаток полезных связей (нетворкинг) и столько же — нехватку информации о вакансиях и программах поддержки.</div>
+        <div class="chart-card fade-up"><i class="fas fa-chart-line inline-icon"></i> <strong>Диспропорция зарплат</strong><br>27,0% сталкиваются с низким уровнем предлагаемой заработной платы для начинающих специалистов.</div>
+        <div class="chart-card fade-up"><i class="fas fa-file-alt inline-icon"></i> <strong>Навыки самопрезентации</strong><br>24,3% не умеют грамотно составить резюме или презентовать себя на собеседовании.</div>
+        <div class="chart-card fade-up"><i class="fas fa-graduation-cap inline-icon"></i> <strong>Образование vs рынок</strong><br>Лишь 13,5% считают своё образование полностью соответствующим требованиям работодателей.</div>
+        <div class="chart-card fade-up"><i class="fas fa-building inline-icon"></i> <strong>Нулевая поддержка карьерных центров</strong><br>0% респондентов используют карьерные центры вузов/колледжей при поиске работы.</div>
+    </div>
+</section>
+
+<!-- Исследование + методология и результаты -->
+<section id="research">
+    <div class="section-title"><i class="fas fa-microscope"></i> Эмпирическое исследование</div>
+    <div class="section-sub">Анкетирование 37 студентов и выпускников (возраст 15-25 лет). Разработан инструментарий на основе теоретической операционализации.</div>
+    <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+        <h3><i class="fas fa-clipboard-list"></i> Методология и структура опроса</h3>
+        <p>5 ключевых вопросов: оценка сложности поиска (шкала 1-10), основные трудности (множественный выбор), соответствие образования, приоритетные меры поддержки (≤3), каналы поиска работы. Выборка — студенты 1 курса и выпускники.</p>
+    </div>
+    <div class="grid-2col">
+        <div class="chart-card fade-up">
+            <h4><i class="fas fa-chart-simple"></i> Оценка сложности поиска первой работы</h4>
+            <div class="stat-item"><div class="stat-label"><span>Сложность 7/10 (пик)</span><span>29,7%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 29.7%"></div></div></div>
+            <div class="stat-item"><div class="stat-label"><span>Оценки 8-10 баллов</span><span>27,0%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 27%"></div></div></div>
+            <div class="stat-item"><div class="stat-label"><span>Суммарно ≥5 баллов</span><span>81,1%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 81.1%"></div></div></div>
+            <p class="mt-2" style="margin-top: 12px;"><i class="fas fa-chart-line"></i> Высокий уровень воспринимаемой сложности.</p>
+        </div>
+        <div class="chart-card fade-up">
+            <h4><i class="fas fa-school"></i> Соответствие образования требованиям рынка</h4>
+            <div class="stat-item"><div class="stat-label"><span>Полностью соответствует</span><span>13,5%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 13.5%"></div></div></div>
+            <div class="stat-item"><div class="stat-label"><span>Скорее соответствует</span><span>51,4%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 51.4%"></div></div></div>
+            <div class="stat-item"><div class="stat-label"><span>Не соответствует (частично/полностью)</span><span>16,2%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 16.2%"></div></div></div>
+            <div class="stat-item"><div class="stat-label"><span>Затруднились</span><span>18,9%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 18.9%"></div></div></div>
+        </div>
+    </div>
+    <div style="margin-top: 2rem;" class="grid-2col fade-up">
+        <div class="chart-card">
+            <h4>🏆 ТОП-3 меры поддержки (по мнению молодежи)</h4>
+            <div class="stat-item"><div class="stat-label">Помощь в резюме и подготовке к собеседованиям<span>67,6%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 67.6%"></div></div></div>
+            <div class="stat-item"><div class="stat-label">Бесплатные курсы / тренинги<span>54,1%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 54.1%"></div></div></div>
+            <div class="stat-item"><div class="stat-label">Психологическая и консультационная поддержка<span>32,4%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 32.4%"></div></div></div>
+            <div class="stat-item"><div class="stat-label">Развитие карьерных центров при вузах<span>29,7%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 29.7%"></div></div></div>
+        </div>
+        <div class="chart-card">
+            <h4>💡 Стратегии поиска работы (каналы)</h4>
+            <div class="stat-item"><div class="stat-label">Сайты поиска работы (hh.ru, Superjob)<span>86,5%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 86.5%"></div></div></div>
+            <div class="stat-item"><div class="stat-label">Соцсети и проф. сообщества<span>56,8%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 56.8%"></div></div></div>
+            <div class="stat-item"><div class="stat-label">Рекомендации друзей/родственников<span>32,4%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 32.4%"></div></div></div>
+            <div class="stat-item"><div class="stat-label">Карьерные центры вуза/колледжа<span style="color:#b91c1c;">0%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 0%; background:#ddd;"></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Аналитика -->
+<section id="analytics">
+    <div class="section-title"><i class="fas fa-chart-line"></i> Аналитика и выводы исследования</div>
+    <div class="grid-2col">
+        <div class="glass-card fade-up" style="padding: 1.8rem;">
+            <i class="fas fa-chart-pie" style="font-size: 1.8rem;"></i>
+            <h3>Доминирование структурных барьеров</h3>
+            <p>64,9% (отсутствие опыта) и 62,2% (конкуренция) указывают на классическую «ловушку опыта». Информационная асимметрия (45,9% + 45,9%) усиливает дезориентацию.</p>
+        </div>
+        <div class="glass-card fade-up" style="padding: 1.8rem;">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Разрыв образования и экономики</h3>
+            <p>Лишь 13,5% уверены в полном соответствии знаний запросам работодателей. Это создаёт фундаментальную неуверенность.</p>
+        </div>
+        <div class="glass-card fade-up" style="padding: 1.8rem;">
+            <i class="fas fa-building-user"></i>
+            <h3>Институциональный провал</h3>
+            <p>0% использования карьерных центров — абсолютный сигнал о неэффективности либо отсутствии интеграции этих сервисов в реальные практики студентов.</p>
+        </div>
+        <div class="glass-card fade-up" style="padding: 1.8rem;">
+            <i class="fas fa-lightbulb"></i>
+            <h3>Запрос на прикладные навыки</h3>
+            <p>67,6% хотят помощи в резюме/собеседованиях, 54,1% — бесплатные курсы. Молодежь ориентирована на развитие собственных компетенций.</p>
+        </div>
+    </div>
+    <div class="chart-card fade-up" style="margin-top: 2rem; text-align: center;">
+        <h3>✅ Гипотеза исследования подтверждена</h3>
+        <p>Трудности трудоустройства молодежи обусловлены не только индивидуальными характеристиками, но прежде всего системными диспропорциями между системой образования и экономикой, несовершенством мер поддержки и «ловушкой опыта».</p>
+    </div>
+</section>
+
+<!-- Рекомендации (4 блока) -->
+<section id="recommend">
+    <div class="section-title"><i class="fas fa-rocket"></i> Рекомендации</div>
+    <div class="grid-2col" style="gap: 2rem;">
+        <div class="recommend-block fade-up" style="border-left-color: #2C6289;">
+            <i class="fas fa-university"></i>
+            <h3 style="margin: 0.5rem 0;">Для образовательных учреждений</h3>
+            <ul style="margin-left: 1.2rem;">
+                <li>Перестройка карьерных служб: активное сопровождение, цифровые каналы, практикумы по резюме и собеседованиям.</li>
+                <li>Расширение практико-ориентированного обучения: стажировки, проекты с реальными кейсами, привлечение практиков.</li>
+            </ul>
+        </div>
+        <div class="recommend-block fade-up" style="border-left-color: #3F8F6F;">
+            <i class="fas fa-landmark"></i>
+            <h3 style="margin: 0.5rem 0;">Для органов власти / служб занятости</h3>
+            <ul><li>Бесплатные краткосрочные курсы по цифровым навыкам и повышению квалификации.</li><li>Программы гарантированных стажировок («первое рабочее место») через ГЧП.</li></ul>
+        </div>
+        <div class="recommend-block fade-up" style="border-left-color: #E67E22;">
+            <i class="fas fa-briefcase"></i>
+            <h3 style="margin: 0.5rem 0;">Для работодателей</h3>
+            <ul><li>Развитие корпоративного наставничества и программ адаптации для молодёжи без опыта.</li><li>Участие в формировании образовательных программ и предоставление стажировок.</li></ul>
+        </div>
+        <div class="recommend-block fade-up" style="border-left-color: #4F6F9F;">
+            <i class="fas fa-user-graduate"></i>
+            <h3 style="margin: 0.5rem 0;">Для молодёжи</h3>
+            <ul><li>Активное формирование цифрового следа, нетворкинг в соцсетях и Telegram-сообществах.</li><li>Осознанное развитие «гибких навыков»: коммуникация, самопрезентация, критическое мышление.</li></ul>
+        </div>
+    </div>
+</section>
+
+<!-- Итоговые выводы -->
+<section id="conclusion">
+    <div class="section-title"><i class="fas fa-bullseye"></i> Заключение</div>
+    <div class="glass-card fade-up" style="padding: 2rem; text-align: center;">
+        <p style="font-size: 1.2rem;">Комплексный анализ подтвердил: успешная интеграция молодежи возможна только при синергии усилий самого молодого человека, учебных заведений, государства и бизнеса. Эмпирически доказано, что ликвидация «ловушки опыта», модернизация образования и реальное функционирование карьерных центров — ключевые точки воздействия.</p>
+        <hr style="margin: 1.5rem 0;">
+        <p><i class="fas fa-chart-line"></i> Реализация рекомендаций снизит уровень стресса, сократит период поиска первой работы и повысит качество трудовых ресурсов.</p>
+        <div style="margin-top: 1rem; font-weight: 500;">Благодарим за интерес к теме проектной работы.</div>
+    </div>
+</section>
+
+<footer>
+    <p>Индивидуальный проект по дисциплине «Обществознание»</p>
+    <p>Выполнил студент 1 курса группы К.518с9-1 Зайцев Антон Вадимович | Научный руководитель: Плотникова Юлия Андреевна</p>
+    <p>Колледж АлтГУ, гуманитарное отделение | Барнаул 2026 г.</p>
+    <div style="margin-top: 1rem;"><i class="fas fa-chart-simple"></i> Рынок труда и молодежь — исследование системных барьеров</div>
+</footer>
+
+<script>
+    // Burger menu
+    const burger = document.getElementById('burgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    // Scroll animations fade-up
+    const faders = document.querySelectorAll('.fade-up');
+    const appearOptions = { threshold: 0.1, rootMargin: "0px 0px -20px 0px" };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, appearOptions);
+    faders.forEach(f => appearOnScroll.observe(f));
+
+    // Force progress fill animation when visible (already set width inline, but we trigger by adding class)
+    const progressBars = document.querySelectorAll('.progress-fill');
+    const progressObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const width = entry.target.style.width;
+                if (width && width !== '0%') {
+                    entry.target.style.transition = 'width 1s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+                }
+                progressObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+    progressBars.forEach(bar => progressObserver.observe(bar));
+    
+    // smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === "#") return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
